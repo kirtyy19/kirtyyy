@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kiruthika's Footwear</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #f7f7f7;
+        color: #333;
+    }
+    header {
+        background: #3d2c8d;
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    header h1 { margin: 0; font-size: 26px; }
+    nav a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    section { display: none; padding: 40px; }
+    .active { display: block; }
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+    button {
+        padding: 10px 14px;
+        border: none;
+        margin-top: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    .btn-primary { background: #3d2c8d; color: white; }
+    .btn-secondary { background: #e1e1e1; }
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        background: #3d2c8d;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Kiruthika's Footwear</h1>
+    <nav>
+        <a href="#" onclick="show('home')">Home</a>
+        <a href="#" onclick="show('products')">Products</a>
+        <a href="#" onclick="show('wishlist')">Wishlist</a>
+        <a href="#" onclick="show('login')">Login</a>
+        <a href="#" onclick="show('contact')">Contact Us</a>
+        <a href="#" onclick="show('about')">About</a>
+        <a href="#" onclick="show('care')">Customer Care</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="active">
+    <h2>Welcome to Kiruthikaa’s Footwear</h2>
+    <p>Elegant. Stylish. Comfortable. Your perfect footwear store.</p>
+    <img src="https://i.pinimg.com/736x/b0/04/57/b004578ba3f1010e77762d68cd4a465e.jpg">
+</section>
+
+<!-- PRODUCTS PAGE -->
+<section id="products">
+    <h2>Our Products</h2>
+    <div class="products-grid">
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/15/03/39/150339c505802a445dffc96069424ab6.jpg" alt="">
+            <h3>Classic Sneakers</h3>
+            <p>₹1499</p>
+            <button class="btn-primary" onclick="addWishlist('Classic Sneakers')">Add to Wishlist</button>
+        </div>
+
+        <div class="card">
+            <img src="https://img.joomcdn.net/e931ad9284d95e056cb84ed6ac1163a5da223d46_original.jpeg" alt="">
+            <h3>Soft Home Slippers</h3>
+            <p>₹799</p>
+            <button class="btn-primary" onclick="addWishlist('Soft Home Slippers')">Add to Wishlist</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.rLl_XaN4C61UDQQkstfsAQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+            <h3>Beautiful Women Heels</h3>
+            <p>₹1799</p>
+            <button class="btn-primary" onclick="addWishlist('Women Heels')">Add to Wishlist</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- WISHLIST PAGE -->
+<section id="wishlist">
+    <h2>Your Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login">
+    <h2>User Login</h2>
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button class="btn-primary" onclick="validateLogin()">Login</button>
+    <p id="loginMsg" style="color:red; margin-top:10px;"></p>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@kiruthikafootwear.com</p>
+    <p>Phone: +91 9876543210</p>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>Kiruthikaa’s Footwear brings you the perfect blend of style, comfort, and elegance.</p>
+</section>
+
+<!-- CUSTOMER CARE PAGE -->
+<section id="care">
+    <h2>Customer Care</h2>
+    <textarea placeholder="Describe your issue"></textarea>
+    <button class="btn-primary">Submit</button>
+</section>
+
+<footer>© 2025 Kiruthikaa’s Footwear. All Rights Reserved.</footer>
+
+<script>
+function show(page) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+}
+
+let wishlist = [];
+
+function addWishlist(item) {
+    wishlist.push(item);
+    document.getElementById("wishlistItems").innerHTML =
+        wishlist.map(i => `<li>${i}</li>`).join("");
+    alert("Added to Wishlist!");
+}
+
+function validateLogin() {
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    if (!email.includes("@") || pass.length < 6) {
+        document.getElementById("loginMsg").textContent =
+            "Invalid email or password (min 6 characters).";
+    } else {
+        document.getElementById("loginMsg").style.color = "green";
+        document.getElementById("loginMsg").textContent = "Login Successful!";
+    }
+}
+</script>
+
+</body>
+</html>
